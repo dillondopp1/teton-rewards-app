@@ -1,0 +1,62 @@
+═══════════════════════════════════════════════════════════════
+  QUICK DEPLOYMENT GUIDE - TETON REWARDS APP
+═══════════════════════════════════════════════════════════════
+
+✅ COMPLETED:
+  ✓ Git repository initialized
+  ✓ All files committed locally
+  ✓ Code ready for deployment
+
+📋 WHAT YOU NEED TO DO:
+
+1. CREATE GITHUB REPOSITORY
+   → Go to: https://github.com/new
+   → Name: teton-rewards-app (or any name)
+   → Leave it EMPTY (no README, no .gitignore, no license)
+   → Click "Create repository"
+
+2. PUSH TO GITHUB
+   
+   Option A - Use the PowerShell script:
+   → Right-click "push_to_github.ps1"
+   → Run with PowerShell
+   → Enter your GitHub username when prompted
+   → Enter your repository name when prompted
+   
+   Option B - Manual commands:
+   → Open PowerShell in this folder
+   → Run these commands (replace YOUR_USERNAME and REPO_NAME):
+   
+   git remote add origin https://github.com/YOUR_USERNAME/REPO_NAME.git
+   git branch -M main
+   git push -u origin main
+
+3. DEPLOY TO STREAMLIT CLOUD
+   → Go to: https://share.streamlit.io/
+   → Click "New app"
+   → Select your GitHub repository
+   → Branch: main
+   → Main file: app.py
+   → App URL: teton-rewards (or your choice)
+   → Click "Deploy"
+
+4. ADD TWILIO SECRETS (IMPORTANT!)
+   → In Streamlit Cloud: Settings → Secrets
+   → Paste this:
+   
+   [TWILIO]
+   TWILIO_ACCOUNT_SID = "your_account_sid_here"
+   TWILIO_AUTH_TOKEN = "your_auth_token_here"
+   TWILIO_PHONE_NUMBER = "+12088213805"
+   
+   (Replace with your actual Twilio credentials)
+   
+   → Click "Save"
+
+5. WAIT FOR DEPLOYMENT
+   → App will automatically redeploy
+   → Check logs if there are errors
+
+═══════════════════════════════════════════════════════════════
+
+Need help? Check DEPLOY_STEPS.md for detailed instructions.
